@@ -1,3 +1,4 @@
+
 """
 Django settings for campusmagazine project.
 
@@ -27,7 +28,8 @@ SECRET_KEY = 'django-insecure-your-secret-key-here-change-in-production'
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ['localhost', '127.0.0.1']
+# ALLOWED_HOSTS for development and production
+ALLOWED_HOSTS = ['localhost', '127.0.0.1', 'thanhashaboom.pythonanywhere.com']
 
 
 # Application definition
@@ -155,6 +157,7 @@ SIMPLE_JWT = {
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:3000",
     "http://127.0.0.1:3000",
+    "https://campus-creatives.vercel.app",  # Your Vercel domain
 ]
 
 CORS_ALLOW_CREDENTIALS = True
@@ -168,3 +171,36 @@ EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
 
 # Login URL
 LOGIN_URL = '/admin/login/'
+
+# =============================================================================
+# DEPLOYMENT SETTINGS
+# =============================================================================
+
+# Static files collection for production
+STATIC_ROOT = os.path.join(BASE_DIR, 'static')
+
+# Security settings for production
+if not DEBUG:
+    # You can add production-specific settings here
+    # For now, we'll keep it simple for PythonAnywhere
+    pass
+
+# Logging configuration
+LOGGING = {
+    'version': 1,
+    'disable_existing_loggers': False,
+    'handlers': {
+        'file': {
+            'level': 'DEBUG' if DEBUG else 'INFO',
+            'class': 'logging.FileHandler',
+            'filename': os.path.join(BASE_DIR, 'django.log'),
+        },
+    },
+    'loggers': {
+        'django': {
+            'handlers': ['file'],
+            'level': 'DEBUG' if DEBUG else 'INFO',
+            'propagate': True,
+        },
+    },
+}
